@@ -472,15 +472,13 @@ class Gallery {
       }
     });
 
-    const allItems = [...folders.values(), ...files];
-    allItems.sort((a, b) => {
-      const nameA = a.type === 'folder' ? a.name : a.filename;
-      const nameB = b.type === 'folder' ? b.name : b.filename;
-      const compare = nameA.localeCompare(nameB, 'ja');
-      return this.sortOrder === 'desc' ? -compare : compare;
-    });
+    // Folder names start with a date, so name order is date order. File names (IMG_xxxx etc.)
+    // do not follow shooting time, so files use the same time order as the flat view and the lightbox
+    const dir = this.sortOrder === 'desc' ? -1 : 1;
+    const sortedFolders = [...folders.values()].sort((a, b) => a.name.localeCompare(b.name, 'ja') * dir);
+    files.sort((a, b) => this._compareItems(a, b));
 
-    return allItems;
+    return [...sortedFolders, ...files];
   }
 
   // Browsing into a folder also points the year filter at that folder's year
