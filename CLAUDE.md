@@ -183,7 +183,7 @@ npm run build:helpers   # Compile Swift helpers (first time or after .swift chan
 - Frontend-only: reconstructs folder tree from flat `path` strings
 - `extractFoldersAtCurrentPath()`: Groups files by next path segment
 - `extractFilesAtCurrentPath()`: Shows only direct children
-- Mixed folder/file display sorted by name (Finder-like)
+- Folders first, sorted by name (names start with a date); then files in time order, same as flat mode and lightbox navigation
 
 **Year Index Navigation:**
 - Visible only in flat mode
