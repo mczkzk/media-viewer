@@ -194,7 +194,7 @@ Tauri WebView (Frontend) → IPC/HTTP → Rust Backend → Local Files
 
 - **macOS** 必須 (`sips`, Vision Framework, `CLGeocoder`, `mdls`)
 - **Xcode** 必須 (Swiftヘルパーのコンパイル)
-- **Rust** 1.77.2+
+- **Rust** 1.77.2+ (the version used for builds is pinned in `rust-toolchain.toml`; rustup installs it automatically)
 - **Node.js** 18+
 - **ffmpeg/ffprobe**: npm (`ffmpeg-static`) or well-known paths (`/opt/homebrew/bin`)
 
