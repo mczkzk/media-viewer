@@ -209,7 +209,7 @@ npm run build:helpers   # Compile Swift helpers (first time or after .swift chan
 
 - **macOS** required (uses `sips` for HEIC conversion)
 - **ffmpeg/ffprobe**: Bundled via npm (`ffmpeg-static`, `@ffprobe-installer/ffprobe`) for dev; also found via well-known paths (`/opt/homebrew/bin`, `/usr/local/bin`) in built app
-- **Rust** 1.77.2+
+- **Rust** 1.77.2+ (the version used for builds is pinned in `rust-toolchain.toml`; rustup installs it automatically)
 - **Node.js** 18+ (for Tauri CLI and npm dependencies)
 
 ## Documentation Rules
