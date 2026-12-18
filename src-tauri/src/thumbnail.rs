@@ -15,7 +15,11 @@ const HEIC_EXTENSIONS: &[&str] = &["heic", "heif"];
 pub fn hash_path(file_path: &str) -> String {
     let mut hasher = Md5::new();
     hasher.update(file_path.as_bytes());
-    format!("{:x}", hasher.finalize())
+    hasher
+        .finalize()
+        .iter()
+        .map(|byte| format!("{:02x}", byte))
+        .collect()
 }
 
 fn is_video(path: &Path) -> bool {
@@ -631,6 +635,20 @@ mod tests {
         let h2 = hash_path("2024/event/photo.jpg");
         assert_eq!(h1, h2);
         assert_eq!(h1.len(), 32);
+    }
+
+    // The frontend computes the same hash in JS to find cached thumbnails,
+    // so the output must stay plain lowercase hex MD5.
+    #[test]
+    fn test_hash_path_matches_standard_md5() {
+        assert_eq!(
+            hash_path("2024/event/photo.jpg"),
+            "8ef5ca2c262d660c21270cf33c811d60"
+        );
+        assert_eq!(
+            hash_path("2024/東京旅行/写真.jpg"),
+            "ba2a208cbb38b5934d1d92642fe1a5f2"
+        );
     }
 
     #[test]
